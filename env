@@ -1,0 +1,6 @@
+cl() {
+	printf '<span style="color:var(--%s);">' "$1"
+}
+end() {
+	printf '</span>'
+}

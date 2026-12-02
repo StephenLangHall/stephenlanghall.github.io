@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<style>
+
+		/* Color Palette */
+
+		:root {
+		  --bg_h: #1d2021;
+		  --bg:   #282828;
+		  --bg_s: #32302f;
+		  --bg1:  #3c3836;
+		  --bg2:  #504945;
+		  --bg3:  #665c54;
+		  --bg4:  #7c6f64;
+		
+		  --fg:  #fbf1c7;
+		  --fg1: #ebdbb2;
+		  --fg2: #d5c4a1;
+		  --fg3: #bdae93;
+		  --fg4: #a89984;
+		
+		  --red:    #fb4934;
+		  --green:  #b8bb26;
+		  --yellow: #fabd2f;
+		  --blue:   #83a598;
+		  --purple: #d3869b;
+		  --aqua:   #8ec07c;
+		  --gray:   #928374;
+		  --orange: #fe8019;
+		
+		  --red-dim:    #cc2412;
+		  --green-dim:  #98971a;
+		  --yellow-dim: #d79921;
+		  --blue-dim:   #458588;
+		  --purple-dim: #b16286;
+		  --aqua-dim:   #689d6a;
+		  --gray-dim:   #a89984;
+		  --orange-dim: #d65d0e;
+		}
+
+		/* Font Sizing */
+
+		html {
+		  font-size: 100%; 
+		}
+		
+		body {
+		  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.5rem); /* Scales 16px to 18px */
+		  line-height: 1.5;
+		}
+		
+		h2 {
+		  font-size: clamp(1.12rem, 1.25rem + 1.25vw, 2.25rem); /* Scales 24px to 36px */
+		  line-height: 1.3;
+		}
+		
+		h1 {
+		  font-size: clamp(1.25rem, 1.5rem + 2.5vw, 3.00rem); /* Scales 32px to 52px */
+		  line-height: 1.2;
+		}
+		
+		small, .caption {
+		  font-size: 0.875rem; /* Stays 14px across devices */
+		}
+
+		/* General */
+
+		* {
+			background-color: var(--bg);
+			color: var(--fg2);
+			font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", "Courier New", Courier, monospace;
+			font-weight: 700;
+			font-style: normal;
+		}
+
+		body {
+			padding: 5%;
+		}
+
+		</style>
+	</head>
+	<body>
+
+!!
+for f in content/*.md
+do
+	cat $f | smu | dpp
+done
+!!
+
+	</body>
+</html>

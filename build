@@ -1,0 +1,4 @@
+#!/bin/sh
+
+export DPP_INCLUDE=$PWD/env
+dpp < template.html > index.html
