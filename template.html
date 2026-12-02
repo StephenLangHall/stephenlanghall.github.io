@@ -72,11 +72,19 @@
 			color: var(--fg2);
 			font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", "Courier New", Courier, monospace;
 			font-weight: 700;
-			font-style: normal;
 		}
 
 		body {
 			padding: 5%;
+		}
+
+		a {
+			color: var(--blue);
+			text-decoration: none;
+		}
+
+		img {
+			width: 24ch;
 		}
 
 		</style>
@@ -86,6 +94,7 @@
 !!
 for f in content/*.md
 do
+	[ $(basename $f) != '00000000.md' ] && echo "$(cl blue)$(date -d "@$(stat -c '%W' -- $f)" '+%d %B %Y')$(end)"
 	cat $f | smu | dpp
 done
 !!
