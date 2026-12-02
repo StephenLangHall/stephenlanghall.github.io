@@ -76,28 +76,45 @@
 
 		body {
 			padding: 5%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.center {
+			width: clamp(20ch,50ch,50ch);
+			overflow: hidden;
 		}
 
 		a {
-			color: var(--blue);
+			color: var(--green);
 			text-decoration: none;
 		}
 
-		img {
-			width: 24ch;
+		.center img {
+			/*width: 24ch;*/
+			max-width: 100%;
+			object-fit: contain;
+			display: block;
 		}
+
+		hr {
+			border: none;
+			border-top: 3px solid var(--bg2); /* Adjust pixel thickness and color */
+		}
+
 
 		</style>
 	</head>
 	<body>
+		<div class="center">
 
-<p><span style="color:var(--yellow);"> ═╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍═ </span></p>
 <p><img src="images/me.jpg" alt="" /></p>
-<h3><span style="color:var(--green);">ς Finn Li</span></h3>
-<p><a href="mailto:sayhi@fnn.li">s@fnn.li</a></p>
-<p><span style="color:var(--yellow);"> ═╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍═ </span></p>
-<span style="color:var(--blue);">02 December 2026</span>
-<h2><span style="color:var(--orange);"> Irate </span></h2>
-<p><em>I AM IRATE!!!!</em></p>
+<h2>ς <a href="mailto:sayhi@fnn.li">sayhi@fnn.li</a></h2>
+<hr />
+<span style="color:var(--green-dim);">02 December 2026</span>
+<h2><span style="color:var(--orange);"> Placeholder </span></h2>
+<p><em>Insert text of first post...</em></p>
+		</div>
 	</body>
 </html>

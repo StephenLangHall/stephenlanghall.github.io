@@ -76,28 +76,47 @@
 
 		body {
 			padding: 5%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.center {
+			width: clamp(20ch,50ch,50ch);
+			overflow: hidden;
 		}
 
 		a {
-			color: var(--blue);
+			color: var(--green);
 			text-decoration: none;
 		}
 
-		img {
-			width: 24ch;
+		.center img {
+			/*width: 24ch;*/
+			max-width: 100%;
+			object-fit: contain;
+			display: block;
 		}
+
+		hr {
+			border: none;
+			border-top: 3px solid var(--bg2); /* Adjust pixel thickness and color */
+		}
+
 
 		</style>
 	</head>
 	<body>
+		<div class="center">
 
 !!
 for f in content/*.md
 do
-	[ $(basename $f) != '00000000.md' ] && echo "$(cl blue)$(date -d "@$(stat -c '%W' -- $f)" '+%d %B %Y')$(end)"
+	[ $(basename $f) != '00000000.md' ] && echo "$(cl green-dim)$(date -d "@$(stat -c '%W' -- $f)" '+%d %B %Y')$(end)"
 	cat $f | smu | dpp
 done
 !!
 
+		</div>
 	</body>
 </html>
